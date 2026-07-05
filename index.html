@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MamaPutOnline | Authentic Delicacies</title>
+    <link rel="stylesheet" href="/CSS/style.css">
+</head>
+<body>
+
+    <!-- CSS-ONLY CART POP-UP TRIGGER (Hidden Checkbox) -->
+    <input type="checkbox" id="cart-modal-toggle" class="modal-toggle">
+
+    <!-- Cart Pop-up Overlay & Window -->
+    <div class="modal-overlay">
+        <div class="modal-box">
+            <label for="cart-modal-toggle" class="close-modal-btn">&times;</label>
+            <div class="modal-icon">🔥</div>
+            <h3>Added to Pot!</h3>
+            <p>Your item has been successfully added to your order. It's getting spiced up right now!</p>
+            <label for="cart-modal-toggle" class="modal-close-action">Continue Exploring</label>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="logo-container">
+            <div class="flame-bg"></div>
+            <div class="logo">MamaPut<span>Online</span></div>
+        </div>
+
+        <!-- CSS-ONLY BURGER MENU TRIGGER (Fixed Syntax Error Here) -->
+        <input type="checkbox" id="menu-toggle" class="menu-checkbox">
+        <label for="menu-toggle" class="burger-label">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        
+        <a href="#menu" class="cta-btn flame-btn header-desktop-btn">Order Now</a>
+    </header>
+
+    <!-- Hero Section -->
+    <!-- 30vh Split Hero Section -->
+    <section id="home" class="hero-split">
+        <!-- Left Side: Bold Text & Call-to-Action -->
+        <div class="hero-text-pane">
+            <div class="text-wrapper">
+                <h1>Don't Miss Out!<br><span>Taste the Magic Online.</span></h1>
+                <p>Authentic, fire-cooked bukka recipes delivered hot. Secure your portion before pots run empty!</p>
+                <a href="#menu" class="hero-cta-btn flame-btn">Order Your Plate Now</a>
+            </div>
+        </div>
+        
+        <!-- Right Side: Meal Image Pane -->
+        <div class="hero image">
+                    <img src="./images/egusi soup.jpg" alt="Smokey Jollof Rice" class="card-img">
+
+        </div>
+    </section>
+
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <h2>Our Top Sellers</h2>
+        <div class="menu-grid">
+            
+            <!-- Item 1 -->
+            <div class="menu-card">
+                <div class="card-img-wrapper">
+                    <img src="./images/smokey jollof 2.jpeg" alt="Smokey Jollof Rice" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Smokey Jollof Rice</h3>
+                    <p>Served with fried plantain and your choice of protein.</p>
+                    <span class="price">₦14,500</span>
+                    <label for="cart-modal-toggle" class="order-item-btn flame-btn">Add to Cart</label>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-card">
+                <div class="card-img-wrapper">
+                    <img src="./images/egusi soup.jpg" alt="Pounded Yam & Egusi" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Pounded Yam & Egusi</h3>
+                    <p>Rich melon seed soup cooked with assorted meat and stockfish.</p>
+                    <span class="price">₦15,500</span>
+                    <label for="cart-modal-toggle" class="order-item-btn flame-btn">Add to Cart</label>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-card">
+                <div class="card-img-wrapper">
+                    <img src="./images/Suya-meat.webp" alt="Spicy Suya Platter" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Spicy Suya Platter</h3>
+                    <p>Flavourful grilled beef strips seasoned with authentic yaji spice.</p>
+                    <span class="price">₦23,500</span>
+                    <label for="cart-modal-toggle" class="order-item-btn flame-btn">Add to Cart</label>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-card">
+                <div class="card-img-wrapper">
+                    <img src="./images/Afang-Soup-2.jpg" alt="Pounded Yam & Afang Soup" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Pounded Yam & Afang Soup</h3>
+                    <p>Rich, shredded Afang leaves cooked with waterleaves, periwinkles, and beef.</p>
+                    <span class="price">₦16,000</span>
+                    <label for="cart-modal-toggle" class="order-item-btn flame-btn">Add to Cart</label>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="menu-card">
+                <div class="card-img-wrapper">
+                    <img src="./images/ekpang2" alt="Akpang Nkukwo" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Akpang Nkukwo</h3>
+                    <p>Traditional coco-yam dish wrapped in tender leaves, enriched with periwinkles and fish.</p>
+                    <span class="price">₦20,500</span>
+                    <label for="cart-modal-toggle" class="order-item-btn flame-btn">Add to Cart</label>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="menu-card">
+                <div class="card-img-wrapper">
+                    <img src="./images/fisherman soup2.jpg" alt="Fisherman Soup & Fufu" class="card-img">
+                </div>
+                <div class="card-info">
+                    <h3>Fisherman Soup & Fufu</h3>
+                    <p>Riverine delicacy loaded with fresh fish, crabs, prawns, and native spices.</p>
+                    <span class="price">₦27,500</span>
+                    <label for="cart-modal-toggle" class="order-item-btn flame-btn">Add to Cart</label>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2>The MamaPut Tradition Goes Digital</h2>
+            <p>We bring the unmatched, rich flavors of traditional street-side bukas right into a clean, modern online kitchen. No compromises on spice, no compromises on soul.</p>
+        </div>
+    </section>
+
+    <!-- Contact & Order Form Section -->
+    <section id="contact" class="contact-section">
+        <h2>Place Your Custom Order</h2>
+        <form class="order-form" action="#" method="POST">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="address">Delivery Address</label>
+                <input type="text" id="address" name="address" required placeholder="Street address, City">
+            </div>
+            <div class="form-group">
+                <label for="instructions">Special Cooking Instructions</label>
+                <textarea id="instructions" name="instructions" rows="4" placeholder="e.g., Make it extra spicy, no onions..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn flame-btn">Send Order Request</button>
+        </form>
+    </section>
+
+    <!-- Sticky Footer with Social Handles (Fixed and Fully Closed Out Here) -->
+    <footer class="sticky-footer">
+        <div class="footer-brand">MamaPut<span>Online</span></div>
+        <div class="footer-socials">
+            <a href="https://facebook.com" target="_blank" class="social-link fb">FB</a>
+            <a href="https://instagram.com" target="_blank" class="social-link ig">IG</a>
+            <a href="https://x.com" target="_blank" class="social-link x">X</a>
+            <a href="https://whatsapp.com" target="_blank" class="social-link wa">WA</a>
+        </div>
+        <div class="footer-copy">&copy; 2026 MamaPutOnline. All rights reserved.</div>
+    </footer>
+
+</body>
+</html>

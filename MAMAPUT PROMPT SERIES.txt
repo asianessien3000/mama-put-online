@@ -1,0 +1,10 @@
+1 Using ONLY HTML and external CSS, craft a functional website for an online food vendor titled MamaPutOnline. Use a thematic mix of deep red and blue for the website design.
+
+2 set a mamaputonline logo with a flaming background at the extreme top left corner of the header.
+3 make the header sticky.
+4 Add flaming hover effects to the main action buttons. Integrate a functional mobile burger menu for smaller screen sizes. Create an overlay pop-up for the Add to Cart action
+5  Give it a mobile first response and let it look good for all screen sizes.
+
+6 Below the menu bar, add a hero section with a Call-To-Action button. The hero section should occupy 30% of the vertical length of the page and 100% of the breadth of the page. The hero section should be vertically partitioned into two. One side of the hero section should display a meal photo. The other side of the hero section should have boldly-written words in large print, lettering inviting people not to miss the opportunity to buy from your online store.
+
+7i want to add images in the product card, please generate the code for it and put me where to add them or make changes.

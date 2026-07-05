@@ -1,0 +1,671 @@
+/* --- Global Resets & Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --deep-red: #8B0000;
+    --bright-red: #B22222;
+    --deep-blue: #0A192F;
+    --vibrant-blue: #0056B3;
+    --light-blue: #E6F0FA;
+    --white: #FFFFFF;
+    --dark-grey: #333333;
+    --fire-orange: #FF4500;
+    --fire-gold: #FFD700;
+}
+
+body {
+    background-color: var(--light-blue);
+    color: var(--dark-grey);
+    line-height: 1.6;
+    padding-bottom: 180px; /* Generous mobile safe buffer for sticky footer spacing */
+}
+/* --- Core Global Button Base & Flaming Effects --- */
+.cta-btn, .hero-btn, .order-item-btn, .submit-btn {
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.flame-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.flame-btn:hover {
+    background-color: var(--bright-red) !important;
+    color: var(--white) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px var(--fire-orange), 
+                0 0 20px var(--fire-gold), 
+                0 0 30px var(--deep-red);
+    text-shadow: 0 0 5px var(--fire-gold);
+}
+/* --- Mobile Default UI: Layout Header --- */
+.main-header {
+    background-color: var(--deep-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 4px solid var(--deep-red);
+}
+
+.logo-container {
+    position: relative;
+    display: inline-block;
+    padding: 15px 30px;
+    overflow: hidden;
+}
+
+.flame-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, rgba(255,69,0,1) 0%, rgba(255,140,0,1) 30%, rgba(139,0,0,1) 70%, var(--deep-blue) 100%);
+    background-size: 100% 200%;
+    animation: flameBurn 3s ease infinite;
+    z-index: 1;
+    box-shadow: 5px 0 15px rgba(255, 69, 0, 0.4);
+}
+
+.logo {
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.logo span {
+    color: var(--fire-gold); 
+}
+/* Mobile Flyout Nav Strip */
+.navbar {
+    position: fixed;
+    top: 62px; 
+    right: -100%;
+    background-color: var(--deep-blue);
+    width: 80%;
+    height: calc(100vh - 62px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    transition: right 0.4s cubic-bezier(0.05, 0.74, 0.2, 0.99);
+    z-index: 101;
+    box-shadow: -5px 5px 15px rgba(0,0,0,0.3);
+    border-left: 4px solid var(--deep-red);
+}
+
+.navbar a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 15px 0;
+    font-weight: 500;
+    font-size: 18px;
+    width: 100%;
+    text-align: center;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: var(--bright-red);
+}
+/* Hide desktop CTA on mobile viewports */
+.header-desktop-btn {
+    display: none;
+}
+/* --- Mobile Default UI: Burger Mechanism --- */
+.menu-checkbox {
+    display: none;
+}
+
+.burger-label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 26px;
+    height: 18px;
+    cursor: pointer;
+    margin-right: 20px;
+    z-index: 102;
+}
+
+.burger-label span {
+    display: block;
+    height: 3px;
+    width: 100%;
+    background-color: var(--white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+/* Checkbox Actions for Mobile Menu Drawer Open State */
+.menu-checkbox:checked ~ .navbar {
+    right: 0;
+}
+
+.menu-checkbox:checked + .burger-label span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.menu-checkbox:checked + .burger-label span:nth-child(2) {
+    opacity: 0;
+}
+.menu-checkbox:checked + .burger-label span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+/* --- Mobile Default UI: Hero Banner --- */
+/* --- Split Hero Layout (Mobile First: Top & Bottom Stack) --- */
+.hero-split {
+    width: 100%;
+    min-height: 50vh; /* Extra breathing space for stacked text content on small phones */
+    display: flex;
+    flex-direction: column; /* Stack vertically on small touchscreens */
+    background-color: var(--deep-blue);
+    border-bottom: 4px solid var(--deep-red);
+}
+
+/* Left Pane: Copywriting Layout Block */
+.hero-text-pane {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, var(--deep-blue) 0%, rgba(139, 0, 0, 0.4) 100%);
+    color: var(--white);
+}
+
+.text-wrapper {
+    width: 100%;
+}
+
+.hero-text-pane h1 {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.hero-text-pane h1 span {
+    color: var(--fire-gold);
+}
+
+.hero-text-pane p {
+    font-size: 14px;
+    color: #e0e6ed;
+    margin-bottom: 20px;
+    max-width: 500px;
+}
+
+.hero-cta-btn {
+    background-color: var(--bright-red);
+    color: var(--white);
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Right Pane: Visual Imagery Asset Placement */
+.hero-image-pane {
+    flex: 1;
+    min-height: 250px; /* Assures image section stays descriptive on mobile vertical feeds */
+    background: url('https://unsplash.com') no-repeat center center;
+    background-size: cover;
+}
+
+/* ==========================================================================
+   DESKTOP SCALING RESPONSIVENESS (Media Query for Split 30% Viewport Height)
+   ========================================================================== */
+@media (min-width: 769px) {
+    .hero-split {
+        height: 30vh; /* Exactly 30% of the vertical length of the page */
+        min-height: 240px; /* Safety fallback limit to retain proper text sizing */
+        flex-direction: row; /* Strict side-by-side partitioning */
+    }
+
+    .hero-text-pane {
+        padding: 0 5%;
+    }
+
+    .hero-text-pane h1 {
+        font-size: 34px; /* Boldly written large print lettering */
+    }
+
+    .hero-text-pane p {
+        font-size: 15px;
+    }
+
+    .hero-image-pane {
+        min-height: auto; /* Allow layout system to dictate heights evenly */
+    }
+}
+
+
+.hero-btn {
+    background-color: var(--vibrant-blue);
+    color: var(--white);
+    padding: 12px 30px;
+}
+/* --- Mobile Default UI: Menu Grid Layout --- */
+.menu-section {
+    padding: 40px 5%;
+    background-color: var(--white);
+}
+
+.menu-section h2 {
+    text-align: center;
+    color: var(--deep-blue);
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Single column on tiny device viewports */
+    gap: 25px;
+}
+
+.menu-card {
+    background-color: var(--light-blue);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.card-img {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+/* --- Base Styling Rules for Images --- */
+.card-img {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    border-bottom: 3px solid var(--deep-red); /* Visual anchor dividing image from text */
+}
+
+/* --- New Container Wrapper for the Images --- */
+.card-img-wrapper {
+    width: 100%;
+    height: 180px; /* Fixed viewport height on mobile devices */
+    overflow: hidden;
+    position: relative;
+    border-bottom: 3px solid var(--deep-red); /* Visual divider line */
+}
+
+/* --- Inline HTML Image Tag Styling Rules --- */
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents image distortion */
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease; /* Smooth transition framework for hover effects */
+}
+
+/* Subtle Zoom effect on card hover */
+.menu-card:hover .card-img {
+    transform: scale(1.06);
+}
+
+/* --- Desktop Sizing Adaptation --- */
+@media (min-width: 769px) {
+    .card-img-wrapper {
+        height: 220px; /* Gives images a bolder presence on desktop layouts */
+    }
+}
+
+
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 {
+    color: var(--deep-blue);
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.card-info p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.price {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--deep-red);
+    margin-bottom: 15px;
+}
+
+.order-item-btn {
+    width: 100%;
+    background-color: var(--deep-blue);
+    color: var(--white);
+    padding: 12px;
+}
+/* --- Mobile Default UI: About Section --- */
+.about-section {
+    background-color: var(--deep-blue);
+    color: var(--white);
+    padding: 40px 5%;
+    text-align: center;
+    border-top: 4px solid var(--deep-red);
+    border-bottom: 4px solid var(--deep-red);
+}
+
+.about-section h2 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+/* --- Mobile Default UI: Custom Booking Form --- */
+.contact-section {
+    padding: 40px 5%;
+    background-color: var(--light-blue);
+}
+
+.contact-section h2 {
+    text-align: center;
+    color: var(--deep-blue);
+    margin-bottom: 30px;
+    font-size: 24px;
+}
+
+.order-form {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--deep-blue);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: var(--deep-blue);
+    font-size: 14px;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--vibrant-blue);
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: var(--deep-red);
+    color: var(--white);
+    padding: 12px;
+    font-size: 16px;
+}
+/* --- Mobile Default UI: Sticky Footer Strip --- */
+.sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--deep-blue);
+    border-top: 4px solid var(--deep-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    z-index: 999;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.footer-brand {
+    font-weight: bold;
+    font-size: 15px;
+    color: var(--white);
+}
+
+.footer-brand span {
+    color: var(--fire-gold);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 10px;
+}
+
+.social-link {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.08);
+    transition: background 0.3s;
+}
+
+.social-link.fb:hover { background-color: #1877F2; }
+.social-link.ig:hover { background-color: #E1306C; }
+.social-link.x:hover { background-color: #000000; }
+.social-link.wa:hover { background-color: #25D366; }
+
+.footer-copy {
+    color: #bbb;
+    font-size: 11px;
+}
+/* --- Pure CSS Popup Modal Display Mechanics --- */
+.modal-toggle {
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(10, 25, 47, 0.85);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal-box {
+    background-color: var(--white);
+    padding: 30px 20px;
+    border-radius: 12px;
+    width: 88%;
+    max-width: 400px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(255, 69, 0, 0.2);
+    border-top: 6px solid var(--deep-red);
+    transform: scale(0.85);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-toggle:checked + .modal-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-toggle:checked + .modal-overlay .modal-box {
+    transform: scale(1);
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+}
+
+
+.modal-icon {
+font-size: 40px;
+margin-bottom: 10px;
+animation: pulseGlow 1.5s infinite alternate;
+}
+.modal-box h3 {
+color: var(--deep-blue);
+font-size: 20px;
+margin-bottom: 8px;
+}
+.modal-box p {
+font-size: 14px;
+color: #666;
+margin-bottom: 20px;
+}
+.modal-close-action {
+display: inline-block;
+background-color: var(--deep-blue);
+color: var(--white);
+padding: 10px 20px;
+border-radius: 5px;
+font-weight: bold;
+cursor: pointer;
+}
+/* Keyframes Block */
+@keyframes flameBurn {
+0% { background-position: 50% 0%; }
+50% { background-position: 50% 100%; }
+100% { background-position: 50% 0%; }
+}
+@keyframes pulseGlow {
+0% { transform: scale(1); }
+100% { transform: scale(1.1); filter: drop-shadow(0 0 8px var(--fire-gold)); }
+}
+/* ==========================================================================
+DESKTOP RESPONSIVE ADAPTATIONS (Media Query Scales Layout Up smoothly)
+========================================================================== */
+@media (min-width: 769px) {
+body {
+padding-bottom: 80px; /* Reduced padding block since footer tracks on a flat line row */
+}
+/* Header Realignment */
+.main-header {
+padding: 0 5% 0 0;
+}
+.logo-container {
+padding: 20px 45px;
+}
+.logo {
+font-size: 24px;
+}
+/* Transform burger icon back to flat horizontal inline-links navigation links bar */
+.burger-label {
+display: none;
+}
+.navbar {
+position: static;
+width: auto;
+height: auto;
+flex-direction: row;
+background-color: transparent;
+padding-top: 0;
+box-shadow: none;
+border-left: none;
+}
+.navbar a {
+margin: 0 15px;
+font-size: 16px;
+width: auto;
+}
+.header-desktop-btn {
+display: inline-block;
+background-color: var(--deep-red);
+color: var(--white);
+padding: 10px 22px;
+font-size: 15px;
+}
+/* Hero Scaling */
+.hero {
+height: 65vh;
+padding: 0;
+}
+.hero-content h1 {
+font-size: 52px;
+}
+.hero-content p {
+font-size: 18px;
+}
+/* Grid layout scales automatically into multi-column tracks on tablet and screens */
+.menu-section {
+padding: 60px 10%;
+}
+.menu-grid {
+grid-template-columns: repeat(2, 1fr);
+}
+/* Grid upgrades to 3-column setup on standard monitor dimensions */
+@media (min-width: 1025px) {
+.menu-grid {
+grid-template-columns: repeat(3, 1fr);
+}
+}
+.order-form {
+max-width: 650px;
+margin: 0 auto;
+padding: 40px;
+}
+/* Desktop Footer Realignment */
+.sticky-footer {
+flex-direction: row;
+justify-content: space-between;
+padding: 15px 5%;
+}
+.footer-socials {
+gap: 15px;
+}
+.social-link {
+font-size: 13px;
+}
+}
+
